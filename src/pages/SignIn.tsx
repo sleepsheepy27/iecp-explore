@@ -56,7 +56,7 @@ export default function SignIn({ onSwitchToSignUp }: SignInProps) {
         </div>
 
         {/* Bottom Tagline */}
-        <p className="text-white text-2xl tracking-wide text-center px-10 pb-10">
+        <p className="text-white text-2xl tracking-wide text-center px-10 pb-10 font-['Kodchasan']">
           <span className="font-bold">explore</span> what&apos;s hiding in every event
         </p>
       </div>
