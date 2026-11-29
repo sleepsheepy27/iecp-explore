@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { supabase } from '../lib/supabase.tsx';
+
 import google_logo from '../assets/google_logo.svg';
+import pip_mascot from '../assets/pip.svg';
 import sign_up_poster from '../assets/sign_up_poster.svg';
 
 type SignInProps = {
@@ -43,10 +45,21 @@ export default function SignIn({ onSwitchToSignUp }: SignInProps) {
   };
 
   return (
-    <div className="min-h-screen flex lg:flex-row bg-[#F8FAFC] p-4 sm:p-6 gap-6">
-      {/* LEFT CONTAINER: Brand Poster */}
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8FAFC] p-0 lg:p-6 gap-0 lg:gap-6">
+      {/* MOBILE HEADER: Brand Wordmark + Mascot */}
+      <div className="lg:hidden bg-[#103754] px-6 pt-8 pb-12 flex items-center justify-between">
+        <span className="font-kodchasan text-white text-3xl font-bold tracking-tight">
+          explore
+        </span>
+        <img
+          src={pip_mascot}
+          alt="Explore mascot with binoculars"
+          className="w-24 h-24 object-contain shrink-0"
+        />
+      </div>
+
+      {/* DESKTOP LEFT CONTAINER: Brand Poster */}
       <div className="hidden lg:flex lg:w-1/2 bg-[#103754] rounded-2xl flex-col justify-between relative overflow-hidden">
-        {/* Sign-in Poster */}
         <div className="flex-1 flex items-center justify-end pl-6 pt-8">
           <img
             src={sign_up_poster}
@@ -55,22 +68,21 @@ export default function SignIn({ onSwitchToSignUp }: SignInProps) {
           />
         </div>
 
-        {/* Bottom Tagline */}
-        <p className="text-white text-2xl tracking-wide text-center px-10 pb-10 font-['Kodchasan']">
+        <p className="text-white text-2xl tracking-wide text-center px-10 pb-10 font-kodchasan">
           <span className="font-bold">explore</span> what&apos;s hiding in every event
         </p>
       </div>
 
-      {/* RIGHT CONTAINER: Sign-in Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-4">
-        <div className="w-full max-w-[440px] bg-white border border-slate-400 rounded-2xl p-8">
+      {/* FORM CONTAINER: Overlapping mobile sheet / Desktop right column */}
+      <div className="w-full lg:w-1/2 flex-1 flex items-start lg:items-center justify-center -mt-6 lg:mt-0 lg:p-4">
+        <div className="w-full min-h-full lg:min-h-0 lg:max-w-[440px] bg-white lg:border lg:border-slate-400 rounded-t-3xl lg:rounded-2xl px-6 pt-8 pb-10 sm:px-8 lg:p-8">
           {/* Header of Sign-in Form */}
           <div className="text-center mb-5">
             <h1 className="max-w-[420px] text-2xl mx-auto font-semibold text-[#111827]">
-              Sign in to your account
+              Sign in
             </h1>
 
-            <p className="mt-[10px] text-base leading-normal font-medium text-[#565656]">
+            <p className="mt-[10px] text-sm sm:text-base leading-normal font-medium text-[#565656]">
               Ready to explore more booths?
             </p>
           </div>
@@ -82,12 +94,12 @@ export default function SignIn({ onSwitchToSignUp }: SignInProps) {
           )}
 
           {/* Sign-in Form */}
-          <form className="space-y-5" onSubmit={handleSubmit}>
+          <form className="space-y-4 sm:space-y-5" onSubmit={handleSubmit}>
             {/* Email Address */}
             <div>
               <label
                 htmlFor="email"
-                className="block mb-1.5 text-xl font-medium text-[#111827]"
+                className="block mb-1.5 text-base sm:text-xl font-medium text-[#111827]"
               >
                 Email Address
               </label>
@@ -111,7 +123,7 @@ export default function SignIn({ onSwitchToSignUp }: SignInProps) {
             <div>
               <label
                 htmlFor="password"
-                className="block mb-1.5 text-xl font-medium text-[#111827]"
+                className="block mb-1.5 text-base sm:text-xl font-medium text-[#111827]"
               >
                 Password
               </label>
@@ -146,9 +158,9 @@ export default function SignIn({ onSwitchToSignUp }: SignInProps) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-2.5 px-4 bg-[#0F3D5E] hover:bg-[#1E293B] disabled:opacity-60 text-white text-xl font-semibold rounded-lg transition-colors cursor-pointer"
+              className="w-full mt-2 py-2.5 px-4 bg-[#0F3D5E] hover:bg-[#1E293B] disabled:opacity-60 text-white text-lg sm:text-xl font-semibold rounded-lg transition-colors cursor-pointer"
             >
-              {loading ? 'Signing in...' : 'Sign in'}
+              {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 
@@ -183,7 +195,7 @@ export default function SignIn({ onSwitchToSignUp }: SignInProps) {
               onClick={onSwitchToSignUp}
               className="text-[#103754] underline font-medium hover:text-[#0c2a40] cursor-pointer"
             >
-              Sign up here
+              Create account here
             </button>
           </p>
         </div>
