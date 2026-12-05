@@ -357,7 +357,7 @@ export default function ExploreDashboard({
                   <div className="mb-2.5 flex items-center justify-between border-b border-slate-100 pb-2">
                     <div className="flex items-center gap-1.5">
                       <Sparkles className="h-4 w-4 text-sky-500" />
-                      <h3 className="font-['Kodchasan'] text-sm font-bold text-[#092545]">
+                      <h3 className="font-['Montserrat'] text-sm font-bold text-[#092545]">
                         Upcoming Exhibitor Alerts
                       </h3>
                     </div>
@@ -508,7 +508,7 @@ export default function ExploreDashboard({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-['Kodchasan'] text-sm font-bold text-[#092545]">
+                      <p className="truncate font-['Montserrat'] text-sm font-bold text-[#092545]">
                         {ev.title}
                       </p>
                       <p className="truncate text-xs text-slate-500">
@@ -536,7 +536,7 @@ export default function ExploreDashboard({
           {activeNav === 'home' && (
             <section>
               <div className="mb-3 flex items-center justify-between gap-2">
-                <h2 className="font-['Kodchasan'] text-base font-bold text-[#092545] sm:text-lg">
+                <h2 className="font-['Montserrat'] text-base font-bold text-[#092545] sm:text-lg">
                   Current Events
                 </h2>
 
@@ -598,7 +598,7 @@ export default function ExploreDashboard({
                               <span className="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
                                 {ev.status}
                               </span>
-                              <h3 className="mt-1.5 line-clamp-2 font-['Kodchasan'] text-sm font-bold leading-snug text-[#092545] sm:mt-2 sm:text-base">
+                              <h3 className="mt-1.5 line-clamp-2 font-['Montserrat'] text-sm font-bold leading-snug text-[#092545] sm:mt-2 sm:text-base">
                                 {ev.title}
                               </h3>
                               <p className="mt-1 text-xs font-medium text-slate-600 sm:mt-1.5">
@@ -629,7 +629,7 @@ export default function ExploreDashboard({
           {activeNav === 'events' && (
             <section>
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="font-['Kodchasan'] text-base font-bold text-[#092545] sm:text-lg">
+                <h2 className="font-['Montserrat'] text-base font-bold text-[#092545] sm:text-lg">
                   Upcoming Events
                 </h2>
                 <span className="text-xs font-medium text-slate-500">
@@ -661,7 +661,7 @@ export default function ExploreDashboard({
                           <span className="inline-block rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#092545]">
                             UPCOMING
                           </span>
-                          <h3 className="mt-2 font-['Kodchasan'] text-base font-bold text-[#092545]">
+                          <h3 className="mt-2 font-['Montserrat'] text-base font-bold text-[#092545]">
                             {ev.title}
                           </h3>
                           <p className="mt-1 text-xs font-medium text-slate-600">
@@ -687,7 +687,7 @@ export default function ExploreDashboard({
           <section>
             <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="font-['Kodchasan'] text-base font-bold text-[#092545] sm:text-lg">
+                <h2 className="font-['Montserrat'] text-base font-bold text-[#092545] sm:text-lg">
                   {activeNav === 'favorites'
                     ? 'Saved Exhibitors'
                     : 'Discover Exhibitors'}
@@ -725,7 +725,7 @@ export default function ExploreDashboard({
 
             {filteredExhibitors.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-                <p className="font-['Kodchasan'] text-base font-bold text-[#092545]">
+                <p className="font-['Montserrat'] text-base font-bold text-[#092545]">
                   No booths match your filter
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -792,7 +792,7 @@ export default function ExploreDashboard({
                           </button>
                         </div>
 
-                        <h3 className="mt-1.5 font-['Kodchasan'] text-base font-bold text-[#092545] group-hover:text-sky-700">
+                        <h3 className="mt-1.5 font-['Montserrat'] text-base font-bold text-[#092545] group-hover:text-sky-700">
                           {ex.name}
                         </h3>
                         <p className="text-xs text-slate-500">{ex.handle}</p>
