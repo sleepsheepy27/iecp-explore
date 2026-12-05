@@ -6,12 +6,14 @@ import SignUp from './pages/SignUp';
 import ExploreDashboard from './pages/Dashboard';
 import type { ConventionEvent, Exhibitor } from './types/DashboardTypes';
 
-// Temporary sample data until your Supabase tables are connected
 const SAMPLE_EVENTS: ConventionEvent[] = [
   {
     id: 'komiket-2026',
     title: 'Komiket Winter 2026',
     dateRange: 'Dec 12–13, 2026',
+    timeRange: '10:00 AM - 6:00 PM',
+    startDate: '2026-12-06',
+    endDate: '2026-12-06',
     venue: 'SM Megatrade Hall, Mandaluyong',
     city: 'Metro Manila',
     status: 'LIVE',
@@ -23,6 +25,9 @@ const SAMPLE_EVENTS: ConventionEvent[] = [
     id: 'stickercorn-2026',
     title: 'Stickercorn 2026',
     dateRange: 'Dec 19–20, 2026',
+    timeRange: '10:00 AM - 6:00 PM',
+    startDate: '2026-12-09',
+    endDate: '2026-12-12',
     venue: 'Whitespace Manila, Makati',
     city: 'Metro Manila',
     status: 'UPCOMING',
@@ -65,13 +70,11 @@ export default function App() {
   const [checkingSession, setCheckingSession] = useState(true);
 
   useEffect(() => {
-    // 1. Check if the user is already signed in on page load
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setCheckingSession(false);
     });
 
-    // 2. Listen for sign-in, Google OAuth, and logout events
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -89,18 +92,22 @@ export default function App() {
     );
   }
 
-  // If logged in -> show Dashboard
   if (session) {
+    const rawUsername =
+      (session.user.user_metadata?.username as string | undefined) ||
+      session.user.email?.split('@')[0] ||
+      'explorer';
+
     return (
       <ExploreDashboard
         initialEvents={SAMPLE_EVENTS}
         initialExhibitors={SAMPLE_EXHIBITORS}
         nextUpEvent={SAMPLE_EVENTS[0]}
+        username={rawUsername}
       />
     );
   }
 
-  // If logged out -> show Sign In or Sign Up (using your existing props!)
   return authView === 'signin' ? (
     <SignIn onSwitchToSignUp={() => setAuthView('signup')} />
   ) : (

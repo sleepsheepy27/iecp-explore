@@ -24,12 +24,14 @@ export default function SignUp({ onSwitchToSignIn }: SignUpProps) {
     setInfoMsg('');
     setLoading(true);
 
+    const cleanUsername = username.trim().replace(/^@+/, '');
+
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: {
-          username: username.trim(),
+          username: cleanUsername,
         },
       },
     });

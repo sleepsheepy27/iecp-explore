@@ -4,6 +4,9 @@ export interface ConventionEvent {
   id: string;
   title: string;
   dateRange: string;
+  timeRange: string;
+  startDate: string;
+  endDate: string;
   venue: string;
   city: string;
   status: EventStatus;
