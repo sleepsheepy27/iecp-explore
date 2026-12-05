@@ -68,9 +68,6 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [authView, setAuthView] = useState<'signin' | 'signup'>('signin');
   const [checkingSession, setCheckingSession] = useState(true);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [nextUpOpen, setNextUpOpen] = useState(false);
-  const [dismissedAlertIds, setDismissedAlertIds] = useState<string[]>([]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
