@@ -9,6 +9,7 @@ import {
   LogOut,
   Search,
   Sparkles,
+  Ticket,
   X,
 } from 'lucide-react';
 import type {
@@ -67,6 +68,7 @@ export default function ExploreDashboard({
   >('All');
   const [exhibitors, setExhibitors] = useState<Exhibitor[]>(initialExhibitors);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [nextUpOpen, setNextUpOpen] = useState(false);
   const [dismissedAlertIds, setDismissedAlertIds] = useState<string[]>([]);
 
   const eventsScrollRef = useRef<HTMLDivElement>(null);
@@ -88,6 +90,7 @@ export default function ExploreDashboard({
 
   const handleNavChange = (tab: 'home' | 'events' | 'favorites') => {
     setActiveNav(tab);
+    setNextUpOpen(false);
     if (tab !== 'home') {
       setSelectedEventId(null);
     }
@@ -257,7 +260,7 @@ export default function ExploreDashboard({
           />
         </nav>
 
-        {/* Next Up Ticket Cards */}
+        {/* Next Up Ticket Cards (Desktop Sidebar) */}
         {nextUpEvent && (
           <div className="mt-7">
             <p className="mb-3 px-1 font-['Montserrat'] text-[22px] font-bold tracking-tight text-[#0F172A]">
@@ -312,16 +315,35 @@ export default function ExploreDashboard({
               </span>
             </div>
 
-            {/* Bell & Profile */}
+            {/* Next Up (Mobile), Bell, & Profile */}
             <div
               ref={notificationsRef}
-              className="relative flex items-center gap-2.5 md:order-2"
+              className="relative flex items-center gap-2 md:order-2 sm:gap-2.5"
             >
+              {nextUpEvent && (
+                <button
+                  type="button"
+                  aria-label="Next Up tickets"
+                  aria-expanded={nextUpOpen}
+                  onClick={() => {
+                    setNextUpOpen(true);
+                    setNotificationsOpen(false);
+                  }}
+                  className="relative flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-[#092545] transition hover:bg-slate-50 md:hidden"
+                >
+                  <Ticket className="h-4 w-4 text-sky-600" />
+                  <span>Next Up</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 aria-label="Notifications"
                 aria-expanded={notificationsOpen}
-                onClick={() => setNotificationsOpen((prev) => !prev)}
+                onClick={() => {
+                  setNotificationsOpen((prev) => !prev);
+                  setNextUpOpen(false);
+                }}
                 className="relative cursor-pointer rounded-full border border-slate-200 bg-white p-2 text-slate-600 transition hover:bg-slate-50"
               >
                 <Bell className="h-4 w-4" />
@@ -435,24 +457,81 @@ export default function ExploreDashboard({
           </div>
         </header>
 
+        {/* NETFLIX-STYLE FULL-SCREEN MOBILE NEXT UP OVERLAY */}
+        {nextUpOpen && nextUpEvent && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Next Up"
+            className="fixed inset-0 z-50 flex flex-col bg-[#F6F9FC] md:hidden"
+          >
+            <div className="flex items-center justify-between border-b border-slate-200/80 bg-white px-4 py-3.5">
+              <div className="flex items-center gap-2">
+                <Ticket className="h-4 w-4 text-sky-600" />
+                <h2 className="font-['Montserrat'] text-base font-bold text-[#0F172A]">
+                  Next Up
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close Next Up"
+                onClick={() => setNextUpOpen(false)}
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 space-y-3 overflow-y-auto p-4">
+              <p className="text-xs font-medium text-slate-500">
+                Tap a pass to filter booths for that event.
+              </p>
+
+              <div className="space-y-2.5">
+                {initialEvents.slice(0, 3).map((ev) => (
+                  <div
+                    key={ev.id}
+                    onClick={() => {
+                      setActiveNav('home');
+                      setSelectedEventId(ev.id);
+                      setNextUpOpen(false);
+                    }}
+                    className="flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs transition active:scale-[0.99]"
+                  >
+                    <div className="h-16 w-12 shrink-0 overflow-hidden rounded-lg bg-[#182738]">
+                      <img
+                        src={ev.posterUrl}
+                        alt={ev.title}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-['Kodchasan'] text-sm font-bold text-[#092545]">
+                        {ev.title}
+                      </p>
+                      <p className="truncate text-xs text-slate-500">
+                        {ev.venue}
+                      </p>
+                      <p className="mt-0.5 truncate text-[11px] font-medium text-sky-700">
+                        {ev.dateRange}
+                        {ev.timeRange ? ` • ${ev.timeRange}` : ''}
+                      </p>
+                    </div>
+
+                    <span className="shrink-0 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-[#092545]">
+                      Pass
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* DASHBOARD BODY */}
         <main className="mx-auto w-full max-w-7xl space-y-6 p-4 pb-24 sm:p-6 sm:pb-24 md:space-y-8 md:pb-8">
-          {/* MOBILE NEXT UP TICKET */}
-          {nextUpEvent && (
-            <section className="md:hidden">
-              <p className="mb-2 font-['Montserrat'] text-lg font-bold tracking-tight text-[#0F172A]">
-                Next Up
-              </p>
-              <NextUpTicket
-                event={nextUpEvent}
-                onSelect={() => {
-                  setActiveNav('home');
-                  setSelectedEventId(nextUpEvent.id);
-                }}
-              />
-            </section>
-          )}
-
           {/* SECTION 1: CURRENT EVENTS (Within 1 week, shown on Home only) */}
           {activeNav === 'home' && (
             <section>
