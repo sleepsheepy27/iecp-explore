@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
-  "name": "explore_web_app",
-=======
   "name": "iecp_explore",
->>>>>>> efb7c87da0a46de64f3a7d66c4e25c9874142d3d
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -15,20 +11,13 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
-<<<<<<< HEAD
-=======
-    "@tailwindcss/vite": "^4.3.5",
->>>>>>> efb7c87da0a46de64f3a7d66c4e25c9874142d3d
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-<<<<<<< HEAD
     "@tailwindcss/vite": "^4.3.5",
-=======
->>>>>>> efb7c87da0a46de64f3a7d66c4e25c9874142d3d
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
